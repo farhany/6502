@@ -1,7 +1,16 @@
-6502
-====
+# 6502
 
-6502 Emulator written in Ruby. It is a work in progress, and very seldom updated.
+An incomplete 6502 emulator written in Ruby. It currently handles a small set of instructions, so it cannot run the included BASIC image yet.
 
-The ultimate objective is to be able to run a BASIC 32K image from BBC Model B hardwre. While the BASIC
-image is not included in the repo, but can be found here: http://piumarta.com/software/lib6502
+Requires Ruby. From the repository root, make and run a two-byte image using the implemented `LDX` instruction:
+
+```sh
+ruby -e 'File.binwrite("sample.img", [0xA2, 0x41].pack("C*"))'
+ruby 6502.rb sample.img
+```
+
+Pass a binary image path as the first argument. Run the tests with:
+
+```sh
+ruby test_6502.rb
+```
