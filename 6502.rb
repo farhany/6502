@@ -74,12 +74,7 @@ class CPU6502
   end
 
   def set_zero(accumulator)    
-#    @flag[:Z] = (accumulator==0) ? false:true
-    if accumulator == 0 
-      @flag[:Z] = 0
-    else
-      @flag[:Z] = 1
-    end
+    @flag[:Z] = accumulator == 0 ? 1 : 0
   end
 
   def set_carry(accumulator)
@@ -185,11 +180,7 @@ class CPU6502
     set_sign(tmp)
     #        printf("X=%02X oper1: %02X Z=%d\n", @register[:X], oper1, tmp)
     #	set_zero(tmp & 0xFF)
-    if (tmp == 0)
-      set_zero(1)
-    else
-      set_zero(0)
-    end
+    set_zero(tmp)
     #        printf("Z=%d\n", @flag[:Z])
     #        set_zero(!tmpx) #was &ff
     @pc+=2
@@ -317,17 +308,17 @@ end
 #  exit
 #end
 
-input_file = ARGV[0]
-input_file = '/Users/aaron/6502/temp.img'
+if __FILE__ == $PROGRAM_NAME
+  unless ARGV.length == 1
+    warn "Usage: ruby 6502.rb <image.img>"
+    exit 1
+  end
 
-a = CPU6502.new
-puts "Loading file... #{input_file}\n"
-a.loadimage(input_file)
-printf("File size: %d\n", a.imagesize)
-a.debug = 0
-a.decode
-#a.stop
-
-#mem.each_byte do |ch|
-#  putc ch
-#end
+  input_file = ARGV[0]
+  a = CPU6502.new
+  puts "Loading file... #{input_file}\n"
+  a.loadimage(input_file)
+  printf("File size: %d\n", a.imagesize)
+  a.debug = 0
+  a.decode
+end
